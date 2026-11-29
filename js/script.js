@@ -1356,11 +1356,22 @@ const currentUser = JSON.parse(
 
 
 // Protect student pages
-if (!currentUser) {
+// if (!currentUser) {
 
-    window.location.href = "login.html";
+//     window.location.href = "login.html";
 
-} else {
+// } else {
+    // Protect dashboard page only
+if (
+    !currentUser &&
+    (
+        document.getElementById("dashboardCourseGrid") ||
+        document.getElementById("welcomeMessage")
+    )
+) {
+    window.location.replace("login.html");
+
+} else if (currentUser) {
 
     const welcomeMessage = document.getElementById(
         "welcomeMessage"
