@@ -1,0 +1,151 @@
+
+.notification-section {
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.notification-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.notification-heading h2 {
+    margin-bottom: 8px;
+}
+
+.notification-heading p {
+    color: #777;
+}
+
+.mark-read-btn {
+    background: #6558d3;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.notification-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.filter-btn {
+    border: 1px solid #ddd;
+    background: white;
+    padding: 9px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background: #6558d3;
+    color: white;
+    border-color: #6558d3;
+}
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.notification-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 12px;
+}
+
+.notification-card.unread {
+    background: #f5f3ff;
+    border-color: #ded9ff;
+}
+
+.notification-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e9e5ff;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-content h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.notification-content p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.notification-date {
+    display: block;
+    color: #999;
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+.notification-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.notification-actions button {
+    border: none;
+    background: transparent;
+    color: #6558d3;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.notification-actions .delete-notification {
+    color: #e05252;
+}
+
+.empty-notifications {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    color: #777;
+}
+
+.empty-notifications h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 650px) {
+    .notification-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .notification-card {
+        padding: 15px;
+    }
+
+    .notification-actions {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+}
