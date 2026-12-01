@@ -206,3 +206,44 @@ body {
         font-size: 26px;
     }
 }
+/* =================================
+   PASSWORD SHOW / HIDE
+================================= */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 48px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+    border: none;
+    background: transparent;
+
+    color: #77798c;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: #6558d3;
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid #6558d3;
+    border-radius: 5px;
+}
