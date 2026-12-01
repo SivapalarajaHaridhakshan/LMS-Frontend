@@ -157,7 +157,11 @@
         .hero-image {
             min-height: 350px;
             border-radius: 24px;
-            background: linear-gradient(145deg, #6558d3, #9588f4);
+            background:
+                linear-gradient(135deg, rgba(49, 35, 139, 0.30), rgba(101, 88, 211, 0.48)),
+                url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85');
+            background-size: cover;
+            background-position: center;
             padding: 35px;
             display: flex;
             align-items: center;
@@ -319,6 +323,173 @@
             color: #88899a;
         }
 
+
+        /* EXTRA COLOUR AND IMAGE SECTIONS */
+        .hero {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(255, 196, 110, .22), transparent 25%),
+                linear-gradient(120deg, #f3f0ff 0%, #ffffff 55%, #eff8ff 100%);
+        }
+
+        .hero-image {
+            box-shadow: 0 24px 60px rgba(74, 58, 170, .18);
+        }
+
+        .hero-image::before,
+        .hero-image::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-image::before {
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 196, 110, .45);
+            top: -55px;
+            right: -35px;
+        }
+
+        .hero-image::after {
+            width: 110px;
+            height: 110px;
+            background: rgba(115, 220, 205, .35);
+            bottom: -35px;
+            left: -25px;
+        }
+
+        .feature-card:nth-child(1) .feature-icon {
+            background: #e8e5ff;
+            color: #6558d3;
+        }
+
+        .feature-card:nth-child(2) .feature-icon {
+            background: #e0f7ef;
+            color: #15966c;
+        }
+
+        .feature-card:nth-child(3) .feature-icon {
+            background: #fff0dc;
+            color: #d98218;
+        }
+
+        .course-showcase {
+            padding: 20px 8% 90px;
+            background: #f8f7ff;
+        }
+
+        .course-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .showcase-card {
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #eceaf8;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(40, 35, 90, .06);
+            transition: .25s ease;
+        }
+
+        .showcase-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 38px rgba(40, 35, 90, .12);
+        }
+
+        .showcase-card img {
+            display: block;
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .showcase-card-content {
+            padding: 22px;
+        }
+
+        .showcase-tag {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #eeebff;
+            color: #6558d3;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .showcase-card:nth-child(2) .showcase-tag {
+            background: #e3f8ef;
+            color: #16845f;
+        }
+
+        .showcase-card:nth-child(3) .showcase-tag {
+            background: #fff1df;
+            color: #b96a12;
+        }
+
+        .showcase-card h3 {
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .showcase-card p {
+            color: #77798c;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 17px;
+        }
+
+        .showcase-link {
+            color: #6558d3;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .cta {
+            background:
+                radial-gradient(circle at 10% 10%, rgba(255,255,255,.22), transparent 22%),
+                linear-gradient(120deg, #5145bd, #806ff0 65%, #4b9bd8);
+            color: #fff;
+        }
+
+        .cta p {
+            color: rgba(255,255,255,.84);
+        }
+
+        .cta .btn-primary {
+            background: #fff;
+            color: #5145bd;
+            border-color: #fff;
+        }
+
+        .cta .btn-primary:hover {
+            background: #f1efff;
+        }
+
+        @media (max-width: 850px) {
+            .course-showcase-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .course-showcase {
+                padding: 10px 6% 65px;
+            }
+
+            .course-showcase-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .showcase-card img {
+                height: 210px;
+            }
+        }
+
         @media (max-width: 850px) {
             .navbar {
                 padding: 18px 5%;
@@ -428,6 +599,7 @@
         <nav class="nav-links">
             <a href="home.html">Home</a>
             <a href="courses.html">Courses</a>
+            <a href="#popular-courses">Popular</a>
             <a href="#features">Features</a>
         </nav>
 
@@ -550,6 +722,57 @@
 
     </section>
 
+
+
+    <!-- POPULAR COURSES WITH IMAGES -->
+    <section class="course-showcase" id="popular-courses">
+        <div class="section-heading">
+            <span>START EXPLORING</span>
+            <h2>Discover popular learning paths</h2>
+            <p>Build practical skills with topics that help you grow.</p>
+        </div>
+
+        <div class="course-showcase-grid">
+            <article class="showcase-card">
+                <img
+                    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85"
+                    alt="Laptop displaying a web development workspace"
+                    loading="lazy">
+                <div class="showcase-card-content">
+                    <span class="showcase-tag">DEVELOPMENT</span>
+                    <h3>Web Development</h3>
+                    <p>Learn the foundations of HTML, CSS and JavaScript to create modern websites.</p>
+                    <a class="showcase-link" href="courses.html">Explore course →</a>
+                </div>
+            </article>
+
+            <article class="showcase-card">
+                <img
+                    src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85"
+                    alt="Programming code displayed on a computer screen"
+                    loading="lazy">
+                <div class="showcase-card-content">
+                    <span class="showcase-tag">PROGRAMMING</span>
+                    <h3>Python Programming</h3>
+                    <p>Practice programming concepts and develop problem-solving skills with Python.</p>
+                    <a class="showcase-link" href="courses.html">Explore course →</a>
+                </div>
+            </article>
+
+            <article class="showcase-card">
+                <img
+                    src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=900&q=85"
+                    alt="Database server and data storage concept"
+                    loading="lazy">
+                <div class="showcase-card-content">
+                    <span class="showcase-tag">DATA</span>
+                    <h3>Database Systems</h3>
+                    <p>Understand how data is stored, organized and managed using database systems.</p>
+                    <a class="showcase-link" href="courses.html">Explore course →</a>
+                </div>
+            </article>
+        </div>
+    </section>
 
     <!-- CALL TO ACTION -->
     <section class="cta">
