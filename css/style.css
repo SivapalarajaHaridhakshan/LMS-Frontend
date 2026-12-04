@@ -4,8 +4,12 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --primary: #6558d3;
-    --primary-dark: #5145bd;
+    /* --primary: #6558d3;
+    --primary-dark: #5145bd; */
+    --primary-color: #2563EB;
+    --primary-dark: #1D4ED8;
+    --secondary-color: #46C3F0;
+    --primary-light: #EAF8FE;
     --ink: #20213a;
     --muted: #77798c;
     --line: #ececf3;
