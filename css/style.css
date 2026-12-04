@@ -26,16 +26,10 @@ body {
     margin: 0;
     font-family: 'DM Sans', Arial, sans-serif;
     color: var(--ink);
-    background: var(--background);
     font-size: 14px;
 
-        background:
-        linear-gradient(
-            rgba(239, 248, 255, 0.85),
-            rgba(239, 248, 255, 0.85)
-        ),
-        url("../images/learnhub-bg.png");
-
+    background-color: #EFF8FF;
+    background-image: url("../images/learnhub-bg.png");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
