@@ -329,3 +329,14 @@ h1 { margin-bottom: 0; font-size: 27px; letter-spacing: -0.8px; }
     }
 }
 
+/* RED LOGOUT BUTTON */
+.sidebar-bottom #sidebarLogout {
+    background: #EF4444;
+    color: white;
+    border: none;
+}
+
+.sidebar-bottom #sidebarLogout:hover {
+    background: #DC2626;
+    color: white;
+}
