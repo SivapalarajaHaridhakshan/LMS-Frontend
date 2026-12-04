@@ -237,7 +237,7 @@ h1 { margin-bottom: 0; font-size: 27px; letter-spacing: -0.8px; }
     .detail-layout { grid-template-columns: 1fr; }
     .enroll-panel { position: static; }
 }
-/* @media (max-width: 520px) {
+@media (max-width: 520px) {
     h1 { font-size: 23px; }
     .course-grid { grid-template-columns: 1fr; }
     .stats-grid { grid-template-columns: 1fr; }
@@ -248,7 +248,7 @@ h1 { margin-bottom: 0; font-size: 27px; letter-spacing: -0.8px; }
     .detail-hero { align-items: flex-start; flex-direction: column; padding: 20px; }
     .detail-heading h2 { font-size: 21px; }
     .student-profile { align-self: flex-end; }
-} */
+}
 .logout-btn {
     padding: 10px 20px;
     background: #2563EB;
