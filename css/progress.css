@@ -313,15 +313,18 @@
 }
 
 .course-progress-details strong {
+
     color: #6558d3;
     font-size: 13px;
 }
 
-.course-progress-card .progress-track {
+/* .course-progress-card .progress-track { */
+.progress-course-card .progress-track {
     height: 8px;
 }
 
-.course-progress-card .progress-fill {
+/* .course-progress-card .progress-fill { */
+.progress-course-card .progress-fill {
     background: #6558d3;
 }
 
