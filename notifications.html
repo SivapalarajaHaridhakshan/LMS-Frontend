@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub | Notifications</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/student-pages.css">
+    <link rel="stylesheet" href="css/notifications.css">
+
+    <!-- JavaScript -->
+    <script src="js/notifications.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a class="brand" href="home.html">
+            <span class="brand-icon">L</span>
+            LearnHub
+        </a>
+
+        <p class="nav-label">MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a class="nav-link" href="index.html"><span>▦</span> Dashboard</a>
+            <a class="nav-link" href="courses.html"><span>▤</span> Explore Courses</a>
+            <a class="nav-link" href="my-courses.html"><span>▣</span> My Courses</a>
+            <a class="nav-link" href="index.html#my-progress"><span>◷</span> My Progress</a>
+            <a class="nav-link" href="profile.html"><span>♙</span> My Profile</a>
+            <a class="nav-link active" href="notifications.html"><span>🔔</span> Notifications</a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <a class="nav-link" href="mailto:support@learnhub.example">
+                <span>?</span>
+                Help & Support
+            </a>
+
+            <a class="nav-link" href="#" id="sidebarLogout">
+                <span>↪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="header-left">
+                <p class="eyebrow">STAY UPDATED</p>
+                <h1>Notifications</h1>
+            </div>
+
+            <div class="header-right">
+
+                <div class="student-profile">
+                    <div class="avatar" id="studentAvatar">S</div>
+                    <div>
+                        <strong id="studentName">Student</strong>
+                        <small>Student</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRO -->
+        <section class="page-intro">
+
+            <div>
+                <h2>Your Notifications</h2>
+                <p class="muted">
+                    Stay updated with course activity, achievements, reminders, and important announcements.
+                </p>
+            </div>
+
+            <div class="notification-summary">
+                <div class="summary-item">
+                    <strong id="unreadCount">3</strong>
+                    <span>Unread</span>
+                </div>
+                <div class="summary-item">
+                    <strong id="totalCount">8</strong>
+                    <span>Total</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- NOTIFICATIONS SECTION -->
+        <section class="notification-section">
+
+            <!-- NOTIFICATION HEADING -->
+            <div class="notification-heading">
+
+                <div>
+                    <h3>All Notifications</h3>
+                    <p id="notificationCount" class="muted">
+                        You have <span id="dynamicCount">8</span> notifications
+                    </p>
+                </div>
+
+                <div class="heading-actions">
+                    <button id="markAllRead" class="btn btn-primary">
+                        Mark all as read
+                    </button>
+                    <button id="clearAll" class="btn btn-outline">
+                        Clear all
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- NOTIFICATION FILTERS -->
+            <div class="notification-filters">
+
+                <button class="filter-btn active" data-filter="all">
+                    All
+                </button>
+
+                <button class="filter-btn" data-filter="unread">
+                    Unread
+                </button>
+
+                <button class="filter-btn" data-filter="course">
+                    Courses
+                </button>
+
+                <button class="filter-btn" data-filter="achievement">
+                    Achievements
+                </button>
+
+                <button class="filter-btn" data-filter="reminder">
+                    Reminders
+                </button>
+
+            </div>
+
+
+            <!-- NOTIFICATION LIST -->
+            <div id="notificationList" class="notification-list">
+
+                <!-- TODAY -->
+                <div class="notification-group">
+                    <p class="group-label">Today</p>
+
+                    <article class="notification-item unread" data-type="course">
+                        <div class="notification-icon course">▣</div>
+                        <div class="notification-content">
+                            <div class="notification-top">
+                                <h4>New lesson available</h4>
+                                <time>2 hours ago</time>
+                            </div>
+                            <p>A new lesson <strong>“Functions & Scope”</strong> has been added to <em>JavaScript Fundamentals</em>.</p>
+                            <div class="notification-actions">
+                                <a href="my-courses.html" class="text-link">View lesson</a>
+                                <button class="mark-read-btn">Mark as read</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="notification-item unread" data-type="achievement">
+                        <div class="notification-icon achievement">★</div>
+                        <div class="notification-content">
+                            <div class="notification-top">
+                                <h4>Achievement unlocked</h4>
+                                <time>5 hours ago</time>
+                            </div>
+                            <p>You earned the <strong>“5-Day Streak”</strong> badge. Keep learning every day!</p>
+                            <div class="notification-actions">
+                                <a href="profile.html" class="text-link">View badge</a>
+                                <button class="mark-read-btn">Mark as read</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- YESTERDAY -->
+                <div class="notification-group">
+                    <p class="group-label">Yesterday</p>
+
+                    <article class="notification-item unread" data-type="reminder">
+                        <div class="notification-icon reminder">◷</div>
+                        <div class="notification-content">
+                            <div class="notification-top">
+                                <h4>Reminder: Continue your course</h4>
+                                <time>Yesterday • 6:30 PM</time>
+                            </div>
+                            <p>You’re 65% through <em>CSS Mastery</em>. Complete the remaining modules to earn your certificate.</p>
+                            <div class="notification-actions">
+                                <a href="my-courses.html" class="text-link">Continue learning</a>
+                                <button class="mark-read-btn">Mark as read</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="notification-item" data-type="course">
+                        <div class="notification-icon course">▣</div>
+                        <div class="notification-content">
+                            <div class="notification-top">
+                                <h4>Course progress update</h4>
+                                <time>Yesterday • 2:15 PM</time>
+                            </div>
+                            <p>You completed the module <strong>“Flexbox & Grid”</strong> in <em>CSS Mastery</em>.</p>
+                            <div class="notification-actions">
+                                <a href="my-courses.html" class="text-link">View progress</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- EARLIER -->
+                <div class="notification-group">
+                    <p class="group-label">Earlier this week</p>
+
+                    <article class="notification-item" data-type="achievement">
+                        <div class="notification-icon achievement">★</div>
+                        <div class="notification-content">
+                            <div class="notification-top">
+                                <h4>Certificate earned</h4>
+                                <time>3 days ago</time>
+                            </div>
+                            <p>Congratulations! You completed <strong>HTML Basics</strong> and earned a certificate.</p>
+                            <div class="notification-actions">
+                                <a href="profile.html" class="text-link">Download certificate</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="notification-item" data-type="course">
+                        <div class="notification-icon course">▣</div>
+                        <div class="notification-content">
+                            <div class="notification-top">
+                                <h4>Successfully enrolled</h4>
+                                <time>4 days ago</time>
+                            </div>
+                            <p>You enrolled in <strong>Web Development Bootcamp</strong>. Start learning anytime.</p>
+                            <div class="notification-actions">
+                                <a href="my-courses.html" class="text-link">Go to course</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="notification-item" data-type="reminder">
+                        <div class="notification-icon reminder">◷</div>
+                        <div class="notification-content">
+                            <div class="notification-top">
+                                <h4>Weekly learning goal</h4>
+                                <time>5 days ago</time>
+                            </div>
+                            <p>You’ve completed <strong>4 of 5</strong> recommended study hours this week. Almost there!</p>
+                        </div>
+                    </article>
+
+                    <article class="notification-item" data-type="announcement">
+                        <div class="notification-icon announcement">📢</div>
+                        <div class="notification-content">
+                            <div class="notification-top">
+                                <h4>Platform update</h4>
+                                <time>6 days ago</time>
+                            </div>
+                            <p>New features are now available: course bookmarks, dark mode, and improved progress tracking.</p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMPTY NOTIFICATIONS -->
+            <div id="emptyNotifications" class="empty-notifications" hidden>
+
+                <div class="empty-icon">🔔</div>
+                <h3>No notifications yet</h3>
+                <p class="muted">
+                    Your learning updates, achievements, and reminders will appear here.
+                </p>
+                <a href="courses.html" class="btn btn-primary">Explore courses</a>
+
+            </div>
+
+        </section>
+
+
+        <!-- NOTIFICATION PREFERENCES (Quick Access) -->
+        <section class="section-block preferences-panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SETTINGS</p>
+                    <h2>Notification Preferences</h2>
+                </div>
+                <a href="profile.html" class="text-link">Manage all settings →</a>
+            </div>
+
+            <div class="preference-list">
+
+                <label class="preference-item">
+                    <div>
+                        <strong>Course updates</strong>
+                        <p class="muted">New lessons, progress, and enrollment updates</p>
+                    </div>
+                    <input type="checkbox" checked>
+                </label>
+
+                <label class="preference-item">
+                    <div>
+                        <strong>Achievements & certificates</strong>
+                        <p class="muted">Badges, streaks, and completion certificates</p>
+                    </div>
+                    <input type="checkbox" checked>
+                </label>
+
+                <label class="preference-item">
+                    <div>
+                        <strong>Study reminders</strong>
+                        <p class="muted">Daily and weekly learning reminders</p>
+                    </div>
+                    <input type="checkbox" checked>
+                </label>
+
+                <label class="preference-item">
+                    <div>
+                        <strong>Announcements</strong>
+                        <p class="muted">Platform updates and important news</p>
+                    </div>
+                    <input type="checkbox">
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <p>© 2026 LearnHub. All Rights Reserved.</p>
+            <p>Learn. Grow. Succeed.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
