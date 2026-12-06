@@ -1,108 +1,4 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LearnHub | Explore Courses</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
-</head>
-<body>
-<div class="app-layout">
-    <aside class="sidebar">
-        <a class="brand" href="index.html"><span class="brand-icon">L</span> LearnHub</a>
-        <p class="nav-label">MENU</p>
-        <nav class="sidebar-nav">
-            <a class="nav-link" href="index.html"><span>▦</span> Dashboard</a>
-            <a class="nav-link active" href="courses.html"><span>▤</span> Explore Courses</a>
-            <a class="nav-link" href="index.html#my-courses"><span>▣</span> My Courses</a>
-            <a class="nav-link" href="index.html#my-progress"><span>◷</span> My Progress</a>
-            <a class="nav-link" href="index.html#profile"><span>♙</span> My Profile</a>
-            <a class="nav-link" href="index.html#notifications"><span>✉</span> Notifications</a>
-        </nav>
-        <div class="sidebar-bottom">
-            <a class="nav-link" href="mailto:support@learnhub.example"><span>?</span> Help & Support</a>
-            <a class="nav-link" href="index.html"><span>↪</span> Logout</a>
-        </div>
-    </aside>
 
-    <main class="main-content">
-        <header class="header">
-            <div class="header-left"><p class="eyebrow">GROW YOUR SKILLS</p><h1>Explore Courses</h1></div>
-            <div class="header-right"><div class="student-profile"><div class="avatar">SH</div><div><strong>Student Name</strong><small>Student</small></div></div></div>
-        </header>
-
-        <section class="page-intro">
-            <h2>Find your next course</h2>
-            <p class="muted">Explore courses and learn something new at your own pace.</p>
-        </section>
-
-        <section class="filter-panel" aria-label="Course filters">
-            <label class="search-box filter-search" for="exploreSearch"><span>⌕</span>
-                <input id="exploreSearch" type="search" placeholder="Search courses..." aria-label="Search courses">
-            </label>
-            <label class="select-label" for="categoryFilter">Category
-                <select id="categoryFilter">
-                    <option value="all">All Categories</option>
-                    <option value="programming">Programming</option>
-                    <option value="database">Database</option>
-                    <option value="design">Design</option>
-                    <option value="business">Business</option>
-                </select>
-            </label>
-        </section>
-
-        <div class="results-heading"><h3>Available Courses</h3><span id="courseCount" class="muted">6 Courses</span></div>
-        <section class="course-grid" id="exploreCourseGrid">
-            <article class="course-card" data-category="programming" data-course="web-development">
-                <div class="course-art art-blue">〈/〉</div><div class="course-card-body">
-                    <span class="tag">Programming</span><h3>Web Development</h3><p class="muted">Learn HTML, CSS and JavaScript to create modern websites.</p>
-                    <div class="card-meta"><span>Beginner</span><span>8 Weeks</span><span>Free</span></div>
-                    <a class="btn btn-primary btn-full details-btn" href="course-details.html?course=web-development">View Details</a>
-                </div>
-            </article>
-            <article class="course-card" data-category="programming" data-course="python">
-                <div class="course-art art-yellow">Py</div><div class="course-card-body">
-                    <span class="tag">Programming</span><h3>Python Programming</h3><p class="muted">Start programming with variables, conditions, loops and functions.</p>
-                    <div class="card-meta"><span>Beginner</span><span>6 Weeks</span><span>Free</span></div>
-                    <a class="btn btn-primary btn-full details-btn" href="course-details.html?course=python">View Details</a>
-                </div>
-            </article>
-            <article class="course-card" data-category="database" data-course="database">
-                <div class="course-art art-pink">▤</div><div class="course-card-body">
-                    <span class="tag">Database</span><h3>Database Systems</h3><p class="muted">Learn relational databases, SQL queries and database design.</p>
-                    <div class="card-meta"><span>Intermediate</span><span>7 Weeks</span><span>Free</span></div>
-                    <a class="btn btn-primary btn-full details-btn" href="course-details.html?course=database">View Details</a>
-                </div>
-            </article>
-            <article class="course-card" data-category="design" data-course="uiux">
-                <div class="course-art art-purple">✦</div><div class="course-card-body">
-                    <span class="tag">Design</span><h3>UI/UX Design</h3><p class="muted">Explore user research, wireframes, visual design and prototypes.</p>
-                    <div class="card-meta"><span>Beginner</span><span>5 Weeks</span><span>Free</span></div>
-                    <a class="btn btn-primary btn-full details-btn" href="course-details.html?course=uiux">View Details</a>
-                </div>
-            </article>
-            <article class="course-card" data-category="business" data-course="business">
-                <div class="course-art art-green">↗</div><div class="course-card-body">
-                    <span class="tag">Business</span><h3>Business Management</h3><p class="muted">Explore planning, leadership and business management concepts.</p>
-                    <div class="card-meta"><span>Beginner</span><span>6 Weeks</span><span>Free</span></div>
-                    <a class="btn btn-primary btn-full details-btn" href="course-details.html?course=business">View Details</a>
-                </div>
-            </article>
-            <article class="course-card" data-category="programming" data-course="react">
-                <div class="course-art art-cyan">⚛</div><div class="course-card-body">
-                    <span class="tag">Programming</span><h3>React Development</h3><p class="muted">Learn components, props, state and modern React development.</p>
-                    <div class="card-meta"><span>Intermediate</span><span>8 Weeks</span><span>Free</span></div>
-                    <a class="btn btn-primary btn-full details-btn" href="course-details.html?course=react">View Details</a>
-                </div>
-            </article>
-        </section>
-        <p id="noCourses" class="empty-state" hidden>No courses found. Try another search or category.</p>
-        <footer class="site-footer">© 2026 LearnHub. Learning made simple.</footer>
-    </main>
-</div>
-</body>
-</html> -->
 
 
 <!DOCTYPE html>
@@ -138,34 +34,28 @@
 
         <nav class="sidebar-nav">
 
-            <a class="nav-link" href="index.html">
-                <span>▦</span>
-                Dashboard
+             <a class="nav-link active" href="index.html">
+                <span>▦</span> Dashboard
             </a>
 
-            <a class="nav-link active" href="courses.html">
-                <span>▤</span>
-                Explore Courses
-            </a>
-
-            <a class="nav-link" href="my-courses.html">
-                <span>▣</span>
-                My Courses
+            <a class="nav-link" href="courses.html">
+                <span>▤</span> Explore Courses
             </a>
 
             <a class="nav-link" href="progress.html">
-                <span>◷</span>
-                My Progress
+                <span>◷</span> My Progress
+            </a>
+
+            <a class="nav-link" href="my-courses.html">
+                <span>▣</span> My Courses
             </a>
 
             <a class="nav-link" href="profile.html">
-                <span>♙</span>
-                My Profile
+                <span>♙</span> My Profile
             </a>
 
             <a class="nav-link" href="notifications.html">
-                <span>✉</span>
-                Notifications
+                <span>🔔</span> Notifications
             </a>
 
         </nav>

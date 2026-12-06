@@ -457,6 +457,8 @@
             background: #f1efff;
         }
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
         @media (max-width: 850px) {
             .course-showcase-grid {
                 grid-template-columns: 1fr 1fr;

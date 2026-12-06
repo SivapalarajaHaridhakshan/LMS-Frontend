@@ -1,30 +1,85 @@
 
-document.addEventListener("DOMContentLoaded", () => {
 
-    const currentUser = JSON.parse(
-        sessionStorage.getItem("learnhubCurrentUser") || "null"
-    );
 
-    if (!currentUser) {
-        window.location.replace("login.html");
-        return;
-    }
+/* =================================
+   LEARNHUB - NOTIFICATIONS
+================================= */
+
+// 1. CHECK STUDENT LOGIN
+
+const currentUser = JSON.parse(
+    sessionStorage.getItem("learnhubCurrentUser") || "null"
+);
+
+if (!currentUser || !currentUser.email) {
+    window.location.replace("login.html");
+}
+
+
+// 2. INITIALIZE NOTIFICATIONS PAGE
+
+if (currentUser && currentUser.email) {
 
     const notificationList = document.getElementById("notificationList");
     const emptyNotifications = document.getElementById("emptyNotifications");
     const notificationCount = document.getElementById("notificationCount");
     const markAllRead = document.getElementById("markAllRead");
+
     const filterButtons = document.querySelectorAll(".filter-btn");
+
+    // Student profile
+    const savedProfiles = JSON.parse(
+        localStorage.getItem("learnhubProfiles") || "{}"
+    );
+
+    const studentName =
+        savedProfiles[currentUser.email]?.name ||
+        currentUser.name ||
+        "Student";
+
+    const nameElement = document.getElementById("studentName");
+    const avatarElement = document.getElementById("studentAvatar");
+
+    if (nameElement) {
+        nameElement.textContent = studentName;
+    }
+
+    if (avatarElement) {
+        avatarElement.textContent = studentName
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(word => word[0].toUpperCase())
+            .join("") || "S";
+    }
+
+
+    // 3. NOTIFICATION STORAGE
 
     const storageKey =
         "learnhubNotifications_" + currentUser.email;
 
-    let notifications = JSON.parse(
-        localStorage.getItem(storageKey) || "null"
-    );
+    let notifications;
 
-    // Add demo notifications only for the first visit
+    try {
+        notifications = JSON.parse(
+            localStorage.getItem(storageKey) || "null"
+        );
+
+        if (!Array.isArray(notifications)) {
+            notifications = null;
+        }
+
+    } catch (error) {
+        notifications = null;
+    }
+
+
+    // 4. CREATE FIRST-TIME DEMO NOTIFICATIONS
+
     if (!notifications) {
+
         notifications = [
             {
                 id: 1,
@@ -55,14 +110,22 @@ document.addEventListener("DOMContentLoaded", () => {
         saveNotifications();
     }
 
+
     let activeFilter = "all";
 
+
+    // 5. SAVE NOTIFICATIONS
+
     function saveNotifications() {
+
         localStorage.setItem(
             storageKey,
             JSON.stringify(notifications)
         );
     }
+
+
+    // 6. DISPLAY NOTIFICATIONS
 
     function renderNotifications() {
 
@@ -76,13 +139,22 @@ document.addEventListener("DOMContentLoaded", () => {
             `${notifications.length} notifications · ${unreadCount} unread`;
 
         const filteredNotifications = notifications.filter(notification => {
-            if (activeFilter === "unread") return !notification.read;
-            if (activeFilter === "read") return notification.read;
+
+            if (activeFilter === "unread") {
+                return !notification.read;
+            }
+
+            if (activeFilter === "read") {
+                return notification.read;
+            }
+
             return true;
         });
 
-        emptyNotifications.style.display =
-            filteredNotifications.length === 0 ? "block" : "none";
+
+        emptyNotifications.hidden =
+            filteredNotifications.length !== 0;
+
 
         filteredNotifications.forEach(notification => {
 
@@ -91,61 +163,119 @@ document.addEventListener("DOMContentLoaded", () => {
             card.className =
                 `notification-card ${notification.read ? "" : "unread"}`;
 
+
+            // Notification icon
+            const icon = document.createElement("div");
+
+            icon.className = "notification-icon";
+            icon.textContent = notification.icon || "📢";
+
+
+            // Notification content
+            const content = document.createElement("div");
+
+            content.className = "notification-content";
+
+
+            const title = document.createElement("h3");
+
+            title.textContent = notification.title || "Notification";
+
+
+            const message = document.createElement("p");
+
+            message.textContent = notification.message || "";
+
+
+            const dateElement = document.createElement("span");
+
+            dateElement.className = "notification-date";
+
             const date = new Date(notification.date);
 
-            card.innerHTML = `
-                <div class="notification-icon">
-                    ${notification.icon}
-                </div>
+            dateElement.textContent = Number.isNaN(date.getTime())
+                ? ""
+                : date.toLocaleString();
 
-                <div class="notification-content">
-                    <h3>${notification.title}</h3>
-                    <p>${notification.message}</p>
-                    <span class="notification-date">
-                        ${date.toLocaleString()}
-                    </span>
-                </div>
 
-                <div class="notification-actions">
-                    <button class="read-notification">
-                        ${notification.read ? "Read" : "Mark read"}
-                    </button>
-
-                    <button class="delete-notification">
-                        Delete
-                    </button>
-                </div>
-            `;
-
-            card.querySelector(".read-notification").addEventListener(
-                "click", () => {
-                    notification.read = true;
-                    saveNotifications();
-                    renderNotifications();
-                }
+            content.append(
+                title,
+                message,
+                dateElement
             );
 
-            card.querySelector(".delete-notification").addEventListener(
-                "click", () => {
-                    notifications = notifications.filter(
-                        item => item.id !== notification.id
-                    );
 
-                    saveNotifications();
-                    renderNotifications();
-                }
+            // Notification actions
+            const actions = document.createElement("div");
+
+            actions.className = "notification-actions";
+
+
+            const readButton = document.createElement("button");
+
+            readButton.className = "read-notification";
+
+            readButton.textContent =
+                notification.read ? "Read" : "Mark read";
+
+
+            readButton.addEventListener("click", () => {
+
+                notification.read = true;
+
+                saveNotifications();
+
+                renderNotifications();
+            });
+
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.className = "delete-notification";
+
+            deleteButton.textContent = "Delete";
+
+
+            deleteButton.addEventListener("click", () => {
+
+                notifications = notifications.filter(
+                    item => item.id !== notification.id
+                );
+
+                saveNotifications();
+
+                renderNotifications();
+            });
+
+
+            actions.append(
+                readButton,
+                deleteButton
+            );
+
+
+            card.append(
+                icon,
+                content,
+                actions
             );
 
             notificationList.appendChild(card);
+
         });
+
     }
 
+
+    // 7. FILTER NOTIFICATIONS
+
     filterButtons.forEach(button => {
+
         button.addEventListener("click", () => {
 
-            filterButtons.forEach(btn =>
-                btn.classList.remove("active")
-            );
+            filterButtons.forEach(btn => {
+                btn.classList.remove("active");
+            });
 
             button.classList.add("active");
 
@@ -153,32 +283,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
             renderNotifications();
         });
+
     });
 
-    markAllRead.addEventListener("click", () => {
 
-        notifications.forEach(notification => {
-            notification.read = true;
+    // 8. MARK ALL AS READ
+
+    if (markAllRead) {
+
+        markAllRead.addEventListener("click", () => {
+
+            notifications.forEach(notification => {
+                notification.read = true;
+            });
+
+            saveNotifications();
+
+            renderNotifications();
         });
 
-        saveNotifications();
-        renderNotifications();
-    });
-
-    // Logout
-    function logoutStudent() {
-        sessionStorage.removeItem("learnhubCurrentUser");
-        window.location.href = "login.html";
     }
 
-    document.getElementById("logoutBtn")?.addEventListener(
-        "click", logoutStudent
-    );
+
+    // 9. LOGOUT
+
+    function logoutStudent() {
+
+        sessionStorage.removeItem("learnhubCurrentUser");
+
+        window.location.href = "home.html";
+    }
+
 
     document.getElementById("sidebarLogout")?.addEventListener(
-        "click", logoutStudent
+        "click",
+        function (event) {
+            event.preventDefault();
+            logoutStudent();
+        }
     );
+
+
+    // 10. LOAD PAGE
 
     renderNotifications();
 
-});
+}

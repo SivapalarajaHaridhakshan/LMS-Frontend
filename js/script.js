@@ -760,14 +760,7 @@ const currentUser = JSON.parse(
     sessionStorage.getItem("learnhubCurrentUser") || "null"
 );
 
-
-// Protect student pages
-// if (!currentUser) {
-
-//     window.location.href = "login.html";
-
-// } else {
-    // Protect dashboard page only
+// Protect dashboard page
 if (
     !currentUser &&
     (
@@ -779,52 +772,51 @@ if (
 
 } else if (currentUser) {
 
-    const welcomeMessage = document.getElementById(
-        "welcomeMessage"
-    );
-
-    const studentEmail = document.getElementById(
-        "studentEmail"
-    );
-
-
     // Get saved profile information
     const savedProfiles = JSON.parse(
         localStorage.getItem("learnhubProfiles") || "{}"
     );
 
-
+    // Get the latest student name
     const studentName =
         savedProfiles[currentUser.email]?.name ||
-        currentUser.name;
+        currentUser.name ||
+        "Student";
 
+    // Update welcome message
+    const welcomeMessage = document.getElementById(
+        "welcomeMessage"
+    );
 
-    // Welcome message
     if (welcomeMessage) {
-
         welcomeMessage.textContent =
             "Welcome back, " + studentName + "!";
     }
 
-
-    // Header student name
+    // Update student name in the header
     const headerStudentName = document.getElementById(
         "headerStudentName"
     );
 
     if (headerStudentName) {
-
         headerStudentName.textContent = studentName;
     }
 
+    // Also support studentName used on other pages
+    const studentNameElement = document.getElementById(
+        "studentName"
+    );
 
-    // Student avatar
+    if (studentNameElement) {
+        studentNameElement.textContent = studentName;
+    }
+
+    // Update student avatar
     const studentAvatar = document.getElementById(
         "studentAvatar"
     );
 
     if (studentAvatar) {
-
         studentAvatar.textContent = studentName
             .trim()
             .split(/\s+/)
@@ -835,13 +827,16 @@ if (
             .join("");
     }
 
+    // Update student email
+    const studentEmail = document.getElementById(
+        "studentEmail"
+    );
 
-    // Student email
     if (studentEmail) {
-
         studentEmail.textContent = currentUser.email;
     }
 }
+
 
 
 // ========================================

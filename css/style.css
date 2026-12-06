@@ -27,9 +27,9 @@ body {
     font-family: 'DM Sans', Arial, sans-serif;
     color: var(--ink);
     font-size: 14px;
-
     background-color: #EFF8FF;
-    background-image:
+   
+    /* background-image:
         linear-gradient(
             rgba(239, 248, 255, 0.80),
             rgba(239, 248, 255, 0.80)
@@ -38,7 +38,7 @@ body {
 
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
+    background-attachment: fixed; */
 }
 
 a { color: inherit; text-decoration: none; }
