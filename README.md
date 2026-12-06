@@ -33,6 +33,8 @@ This is a frontend portfolio project developed to practise web design and fronte
 - Mark lessons as completed
 - Automatically calculate course progress
 - View progress through progress bars
+- View overall learning analytics
+- View course performance charts
 
 ### Student Profile
 - View student information
@@ -64,6 +66,7 @@ This is a frontend portfolio project developed to practise web design and fronte
 ```text
 LMS-Frontend/
 │
+├── home.html
 ├── index.html
 ├── courses.html
 ├── course-details.html
@@ -77,6 +80,7 @@ LMS-Frontend/
 ├── css/
 │   ├── style.css
 │   ├── auth.css
+│   ├── home.css
 │   ├── my-courses.css
 │   ├── profile.css
 │   ├── student-pages.css
@@ -92,6 +96,20 @@ LMS-Frontend/
 │   ├── progress.js
 │   └── notifications.js
 │
+├── assets/
+│
+├── screenshots/
+│   ├── home.png
+│   ├── login.png
+│   ├── register.png
+│   ├── dashboard.png
+│   ├── courses.png
+│   ├── course-details.png
+│   ├── my-courses.png
+│   ├── progress.png
+│   ├── profile.png
+│   └── notifications.png
+│
 └── README.md
 ```
 
@@ -100,7 +118,7 @@ LMS-Frontend/
 1. Clone or download this repository.
 2. Open the `LMS-Frontend` folder in Visual Studio Code.
 3. Install the Live Server extension if it is not already installed.
-4. Open `index.html`.
+4. Open `home.html`.
 5. Right-click and select **Open with Live Server**.
 6. Explore the LearnHub website in your browser.
 
@@ -108,7 +126,7 @@ LMS-Frontend/
 
 This project uses browser Local Storage and Session Storage to demonstrate student accounts, course enrollment, profile information, learning progress and notifications.
 
-**Note:** This is a frontend-only demonstration. It does not currently use a backend server or production database. The demo data is stored in the browser.
+**Note:** This is a frontend-only demonstration. It does not currently use a backend server or production database. Demo data is stored in the browser.
 
 ## Future Improvements
 
@@ -126,20 +144,34 @@ IT Undergraduate | Aspiring Software Engineer
 
 GitHub: [SivapalarajaHaridhakshan](https://github.com/SivapalarajaHaridhakshan)
 
-
 ## Screenshots
 
-### Home Page
+### 1. Home Page
 ![Home Page](screenshots/home.png)
 
-### Courses Page
-![Courses Page](screenshots/courses.png)
+### 2. Login Page
+![Login Page](screenshots/login.png)
 
-### Student Dashboard
+### 3. Register Page
+![Register Page](screenshots/register.png)
+
+### 4. Student Dashboard
 ![Dashboard](screenshots/dashboard.png)
 
-### Course Details
+### 5. Courses Page
+![Courses Page](screenshots/courses.png)
+
+### 6. Course Details
 ![Course Details](screenshots/course-details.png)
 
-### My Courses
+### 7. My Courses
 ![My Courses](screenshots/my-courses.png)
+
+### 8. My Progress
+![My Progress](screenshots/progress.png)
+
+### 9. Student Profile
+![Student Profile](screenshots/profile.png)
+
+### 10. Notifications
+![Notifications](screenshots/notifications.png)
