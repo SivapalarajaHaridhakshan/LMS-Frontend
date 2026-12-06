@@ -1,6 +1,3 @@
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,9 +21,9 @@
         <p class="nav-label">MENU</p>
 
         <nav class="sidebar-nav">
-            <a class="nav-link" href="index.html"><span>▦</span> Dashboard</a>
+            <a class="nav-link active" href="index.html"><span>▦</span> Dashboard</a>
             <a class="nav-link" href="courses.html"><span>▤</span> Explore Courses</a>
-            <a class="nav-link active" href="my-courses.html"><span>▣</span> My Courses</a>
+            <a class="nav-link" href="my-courses.html"><span>▣</span> My Courses</a>
             <a class="nav-link" href="index.html#my-progress"><span>◷</span> My Progress</a>
             <a class="nav-link" href="profile.html"><span>♙</span> My Profile</a>
             <a class="nav-link" href="notifications.html"><span>🔔</span> Notifications</a>
@@ -96,9 +93,19 @@
 
                 <p id="studentEmail"></p>
 
-                <a class="btn btn-light" href="courses.html">
-                    Explore courses <span>→</span>
-                </a>
+                <p class="welcome-subtitle">
+                    You're currently enrolled in <strong id="welcomeCourseCount">0</strong> courses.
+                    Keep the momentum going!
+                </p>
+
+                <div class="welcome-actions">
+                    <a class="btn btn-light" href="courses.html">
+                        Explore courses <span>→</span>
+                    </a>
+                    <a class="btn btn-outline-light" href="my-courses.html">
+                        Continue learning
+                    </a>
+                </div>
             </div>
 
             <div class="welcome-art" aria-hidden="true">✦</div>
@@ -114,6 +121,7 @@
                 <div>
                     <p>Enrolled Courses</p>
                     <h3 id="dashboardEnrolled">0</h3>
+                    <small class="stat-meta">Active this month</small>
                 </div>
             </article>
 
@@ -122,6 +130,7 @@
                 <div>
                     <p>Completed Courses</p>
                     <h3 id="dashboardCompleted">0</h3>
+                    <small class="stat-meta">Certificates earned</small>
                 </div>
             </article>
 
@@ -129,7 +138,17 @@
                 <span class="stat-icon orange">◷</span>
                 <div>
                     <p>Learning Hours</p>
-                    <h3>24h</h3>
+                    <h3 id="dashboardHours">24h</h3>
+                    <small class="stat-meta">This week: 6h</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon blue">★</span>
+                <div>
+                    <p>Current Streak</p>
+                    <h3 id="dashboardStreak">5 days</h3>
+                    <small class="stat-meta">Keep it going!</small>
                 </div>
             </article>
 
@@ -153,6 +172,7 @@
             </div>
 
             <div class="course-grid dashboard-grid" id="dashboardCourseGrid">
+                <!-- Courses will be injected by JavaScript -->
             </div>
 
             <p id="dashboardEmptyMessage" class="muted" hidden>
@@ -174,8 +194,8 @@
             </div>
 
             <p class="muted">
-                You are making progress. Complete your active courses
-                to reach your learning goals.
+                You are making steady progress. Complete your active courses
+                to reach your learning goals and unlock certificates.
             </p>
 
             <div class="overall-progress">
@@ -185,6 +205,141 @@
             <div class="progress-label">
                 <span>Overall learning progress</span>
                 <strong id="dashboardOverallText">0%</strong>
+            </div>
+
+            <!-- Individual Course Progress -->
+            <div class="course-progress-list" id="courseProgressList">
+                <!-- Populated by JS -->
+            </div>
+
+        </section>
+
+
+        <!-- Recent Activity -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">LATEST UPDATES</p>
+                    <h2>Recent Activity</h2>
+                </div>
+            </div>
+
+            <div class="activity-list" id="recentActivityList">
+
+                <article class="activity-item">
+                    <div class="activity-icon completed">✓</div>
+                    <div class="activity-content">
+                        <p><strong>Completed lesson:</strong> Introduction to Variables</p>
+                        <small>JavaScript Fundamentals • 2 hours ago</small>
+                    </div>
+                </article>
+
+                <article class="activity-item">
+                    <div class="activity-icon enrolled">▣</div>
+                    <div class="activity-content">
+                        <p><strong>Enrolled in:</strong> Web Development Bootcamp</p>
+                        <small>Yesterday at 4:30 PM</small>
+                    </div>
+                </article>
+
+                <article class="activity-item">
+                    <div class="activity-icon progress">◷</div>
+                    <div class="activity-content">
+                        <p><strong>Reached 40%:</strong> CSS Mastery Course</p>
+                        <small>2 days ago</small>
+                    </div>
+                </article>
+
+                <article class="activity-item">
+                    <div class="activity-icon certificate">★</div>
+                    <div class="activity-content">
+                        <p><strong>Earned certificate:</strong> HTML Basics</p>
+                        <small>Last week</small>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recommended Courses -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SUGGESTED FOR YOU</p>
+                    <h2>Recommended Courses</h2>
+                </div>
+                <a class="text-link" href="courses.html">Browse all →</a>
+            </div>
+
+            <div class="course-grid recommended-grid">
+
+                <article class="course-card">
+                    <div class="course-thumb">
+                        <span class="course-category">Development</span>
+                    </div>
+                    <div class="course-body">
+                        <h3>Advanced JavaScript</h3>
+                        <p class="course-meta">12 lessons • 8 hours</p>
+                        <div class="course-footer">
+                            <span class="rating">★ 4.8</span>
+                            <a href="courses.html" class="btn btn-sm">View Course</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="course-card">
+                    <div class="course-thumb">
+                        <span class="course-category">Design</span>
+                    </div>
+                    <div class="course-body">
+                        <h3>UI/UX Fundamentals</h3>
+                        <p class="course-meta">18 lessons • 10 hours</p>
+                        <div class="course-footer">
+                            <span class="rating">★ 4.9</span>
+                            <a href="courses.html" class="btn btn-sm">View Course</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="course-card">
+                    <div class="course-thumb">
+                        <span class="course-category">Data</span>
+                    </div>
+                    <div class="course-body">
+                        <h3>Python for Data Analysis</h3>
+                        <p class="course-meta">15 lessons • 9 hours</p>
+                        <div class="course-footer">
+                            <span class="rating">★ 4.7</span>
+                            <a href="courses.html" class="btn btn-sm">View Course</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Study Tips -->
+        <section class="section-block tips-panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">QUICK TIP</p>
+                    <h2>Study Smarter</h2>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <p>
+                    <strong>Tip of the day:</strong> Study in focused 25-minute sessions 
+                    (Pomodoro technique). After each session, take a 5-minute break. 
+                    This helps improve concentration and long-term retention.
+                </p>
             </div>
 
         </section>
@@ -202,3 +357,4 @@
 
 </body>
 </html>
+
