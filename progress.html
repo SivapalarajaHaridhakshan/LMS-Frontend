@@ -33,12 +33,12 @@
             <p class="nav-label">MENU</p>
 
             <nav class="sidebar-nav">
- <a class="nav-link" href="index.html"><span>▦</span> Dashboard</a>
+            <a class="nav-link" href="index.html"><span>▦</span> Dashboard</a>
             <a class="nav-link" href="courses.html"><span>▤</span> Explore Courses</a>
-            <a class="nav-link active" href="my-courses.html"><span>▣</span> My Courses</a>
-            <a class="nav-link" href="index.html#my-progress"><span>◷</span> My Progress</a>
+            <a class="nav-link" href="my-courses.html"><span>▣</span> My Courses</a>
+            <a class="nav-link active" href="progress.html"><span>◷</span> My Progress</a>
             <a class="nav-link" href="profile.html"><span>♙</span> My Profile</a>
-            <a class="nav-link" href="notifications.html"><span>🔔</span> Notifications</a>Progress</a>
+            <a class="nav-link" href="notifications.html"><span>🔔</span> Notifications</a>
             </nav>
 
             <!-- Sidebar Bottom -->
@@ -179,6 +179,70 @@
 
             </section>
 
+<!-- LEARNING ANALYTICS -->
+<section class="analytics-section">
+
+    <div class="section-header">
+        <div>
+            <p class="section-label">LEARNING ANALYTICS</p>
+            <h2>Your Learning Insights</h2>
+        </div>
+    </div>
+
+    <div class="analytics-grid">
+
+        <!-- Overall Progress Donut -->
+        <article class="analytics-card">
+
+            <div class="analytics-card-heading">
+                <div>
+                    <h3>Overall Completion</h3>
+                    <p>Your average course progress</p>
+                </div>
+            </div>
+
+            <div class="donut-chart-wrapper">
+
+                <div class="donut-chart" id="overallDonut">
+                    <div class="donut-center">
+                        <strong id="donutPercentage">0%</strong>
+                        <span>Completed</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="chart-legend">
+                <span><i class="legend-dot completed-dot"></i> Completed</span>
+                <span><i class="legend-dot remaining-dot"></i> Remaining</span>
+            </div>
+
+        </article>
+
+
+        <!-- Course Progress Chart -->
+        <article class="analytics-card course-chart-card">
+
+            <div class="analytics-card-heading">
+                <div>
+                    <h3>Course Performance</h3>
+                    <p>Progress across your enrolled courses</p>
+                </div>
+            </div>
+
+            <div id="courseProgressChart" class="course-chart">
+                <!-- Generated using JavaScript -->
+            </div>
+
+            <p id="chartEmptyMessage" class="chart-empty-message" hidden>
+                Enroll in a course to see your performance chart.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
 
             <!-- COURSE PROGRESS -->
             <section class="course-progress-section">

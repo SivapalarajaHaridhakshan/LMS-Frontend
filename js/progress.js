@@ -264,23 +264,137 @@ function displayCourseProgress(courses) {
 }
 
 
+// // Logout
+// const logoutButton = document.getElementById("logoutButton");
+
+// if (logoutButton) {
+
+//     logoutButton.addEventListener("click", function () {
+
+//         sessionStorage.removeItem("learnhubCurrentUser");
+
+//         window.location.href = "login.html";
+
+//     });
+
+// }
 // Logout
-const logoutButton = document.getElementById("logoutButton");
+const logoutButton = document.getElementById("sidebarLogout");
 
 if (logoutButton) {
+    logoutButton.addEventListener("click", function (event) {
 
-    logoutButton.addEventListener("click", function () {
+        event.preventDefault();
 
         sessionStorage.removeItem("learnhubCurrentUser");
 
         window.location.href = "login.html";
 
     });
+}
+
+// =================================
+// LEARNING ANALYTICS CHARTS
+// =================================
+
+function updateAnalyticsCharts(courses) {
+
+    const overallDonut = document.getElementById("overallDonut");
+    const donutPercentage = document.getElementById("donutPercentage");
+    const courseProgressChart = document.getElementById("courseProgressChart");
+    const chartEmptyMessage = document.getElementById("chartEmptyMessage");
+
+    if (!overallDonut || !donutPercentage || !courseProgressChart) {
+        return;
+    }
+
+    // Calculate overall progress
+    const totalProgress = courses.reduce((total, course) => {
+        return total + getCourseProgress(course);
+    }, 0);
+
+    const overallProgress = courses.length > 0
+        ? Math.round(totalProgress / courses.length)
+        : 0;
+
+    // Update donut chart
+    const completedDegrees = overallProgress * 3.6;
+
+    overallDonut.style.background = `
+        conic-gradient(
+            #2563EB 0deg,
+            #46C3F0 ${completedDegrees}deg,
+            #e8f1fc ${completedDegrees}deg,
+            #e8f1fc 360deg
+        )
+    `;
+
+    donutPercentage.textContent = overallProgress + "%";
+
+
+    // Update course performance chart
+    courseProgressChart.innerHTML = "";
+
+    if (courses.length === 0) {
+
+        courseProgressChart.hidden = true;
+        chartEmptyMessage.hidden = false;
+
+        return;
+    }
+
+    courseProgressChart.hidden = false;
+    chartEmptyMessage.hidden = true;
+
+    courses.forEach(course => {
+
+        const progress = getCourseProgress(course);
+
+        const item = document.createElement("div");
+        item.className = "course-chart-item";
+
+        const info = document.createElement("div");
+        info.className = "course-chart-info";
+
+        const name = document.createElement("span");
+        name.className = "course-chart-name";
+        name.textContent = course.title || "Untitled Course";
+
+        const percentage = document.createElement("span");
+        percentage.className = "course-chart-value";
+        percentage.textContent = progress + "%";
+
+        info.appendChild(name);
+        info.appendChild(percentage);
+
+        const track = document.createElement("div");
+        track.className = "course-chart-track";
+
+        const fill = document.createElement("div");
+        fill.className = "course-chart-fill";
+        fill.style.width = progress + "%";
+
+        track.appendChild(fill);
+
+        item.appendChild(info);
+        item.appendChild(track);
+
+        courseProgressChart.appendChild(item);
+
+    });
 
 }
 
+// // Initialize progress page
+// function initializeProgressPage() {
 
-// Initialize progress page
+//     const courses = getEnrolledCourses();
+
+//     updateProgressStatistics(courses);
+
+//     displayCourseProgress(courses);
+
+// }
 function initializeProgressPage() {
 
     const courses = getEnrolledCourses();
@@ -289,8 +403,9 @@ function initializeProgressPage() {
 
     displayCourseProgress(courses);
 
-}
+    updateAnalyticsCharts(courses);
 
+}
 
 // Run page
 initializeProgressPage();
