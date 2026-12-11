@@ -1,34 +1,27 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>LearnHub | Learn. Grow. Succeed.</title>
 
-    <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Homepage CSS -->
     <link rel="stylesheet" href="css/home.css">
 </head>
-
-
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- HEADER -->
     <header class="navbar">
-
-        <a href="home.html" class="logo">LearnHub<span>.</span></a>
+        <a href="home.html" class="logo">
+            <span class="logo-icon">◆</span> LearnHub<span class="logo-dot">.</span>
+        </a>
 
         <nav class="nav-links">
-            <a href="home.html">Home</a>
-            <!-- <a href="courses">Courses</a> -->
-            <a href="#popular-courses">Popular</a>
+            <a href="home.html" class="active">Home</a>
+            <a href="#popular-courses">Courses</a>
             <a href="#features">Features</a>
         </nav>
 
@@ -36,199 +29,163 @@
             <a href="login.html" class="btn btn-outline">Login</a>
             <a href="register.html" class="btn btn-primary">Get Started</a>
         </div>
-
     </header>
 
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">LEARN. GROW. SUCCEED.</span>
+                <h1>Learn new skills.<br><span>Build your future.</span></h1>
+                <p>Discover practical courses, develop valuable skills and track your learning journey with LearnHub.</p>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
+                <div class="hero-actions">
+                    <a href="register.html" class="btn btn-primary btn-large">Start Learning <span>→</span></a>
+                    <a href="login.html" class="btn btn-outline btn-large">Explore Courses</a>
+                </div>
 
-        <div class="hero-content">
-
-            <span class="hero-tag">LEARN. GROW. SUCCEED.</span>
-
-            <h1>
-                Build your future with
-                <span>better learning.</span>
-            </h1>
-
-            <p>
-                Discover new skills, explore practical courses,
-                track your learning progress and move closer to
-                your personal and professional goals with LearnHub.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="register.html" class="btn btn-primary">
-                    Start Learning →
-                </a>
-
-                <a href="login.html" class="btn btn-outline">
-                    Explore Courses
-                </a>
+                <div class="student-proof">
+                    <span class="proof-icon">✦</span>
+                    <div><strong>Your learning journey starts here</strong><small>Learn at your own pace</small></div>
+                </div>
             </div>
 
-        </div>
+            <div class="hero-art">
+                <div class="art-blob"></div>
+                <img src="assets/hero-student.png" alt="Illustration of a student learning with a laptop">
+                <span class="floating-note note-one">✦ Keep learning</span>
+                <span class="floating-note note-two">✎ Your future</span>
+            </div>
+        </section>
 
-        <div class="hero-image">
+        <!-- FEATURES -->
+        <section class="section features-section" id="features">
+            <div class="section-heading">
+                <span class="section-kicker">WHY LEARNHUB?</span>
+                <h2>A better way to <span>learn.</span></h2>
+                <p>Everything you need to manage your learning journey.</p>
+            </div>
 
-            <div class="learning-card">
+            <div class="features-layout">
+                <div class="features-student">
+                    <img src="assets/student-learning.png" alt="Illustration of a student studying online">
+                </div>
 
-                <p class="card-label">YOUR LEARNING SPACE</p>
+                <div class="feature-cards">
+                    <article class="feature-card">
+                        <div class="feature-icon blue">▤</div>
+                        <h3>Explore Courses</h3>
+                        <p>Discover different courses and find learning opportunities.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon green">↗</div>
+                        <h3>Track Progress</h3>
+                        <p>Monitor completed lessons and see your progress.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon orange">◎</div>
+                        <h3>Learn at Your Pace</h3>
+                        <p>Organize your courses and learn at a pace that works for you.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-                <h3>Keep growing every day.</h3>
+        <!-- POPULAR COURSES -->
+        <section class="courses-section" id="popular-courses">
+            <div class="section-heading">
+                <span class="section-kicker">START EXPLORING</span>
+                <h2>Discover popular <span>learning paths.</span></h2>
+                <p>Build practical skills with topics that help you grow.</p>
+            </div>
 
-                <div class="course-item">
-                    <div class="course-icon">💻</div>
-                    <div>
-                        <strong>Web Development</strong>
-                        <small>Build modern websites</small>
+            <div class="course-grid">
+                <article class="course-card">
+                    <div class="course-image"><img src="assets/web-development.png" alt="Web development illustration"></div>
+                    <div class="course-body">
+                        <span class="course-category">DEVELOPMENT</span>
+                        <h3>Web Development</h3>
+                        <p>Learn HTML, CSS and JavaScript.</p>
+                        <a>Explore course</a>
+                        <!-- <a href="courses.html">Explore course <span>→</span></a> -->
                     </div>
-                </div>
+                </article>
 
-                <div class="course-item">
-                    <div class="course-icon">🐍</div>
-                    <div>
-                        <strong>Python Programming</strong>
-                        <small>Learn programming skills</small>
+                <article class="course-card">
+                    <div class="course-image"><img src="assets/python-programming.png" alt="Python programming illustration"></div>
+                    <div class="course-body">
+                        <span class="course-category green-text">PROGRAMMING</span>
+                        <h3>Python Programming</h3>
+                        <p>Master Python programming skills.</p>
+                        <a>Explore course</a>
+                        <!-- <a href="courses.html">Explore course <span>→</span></a> -->
                     </div>
-                </div>
+                </article>
 
-                <div class="course-item">
-                    <div class="course-icon">🗄️</div>
-                    <div>
-                        <strong>Database Management</strong>
-                        <small>Understand databases</small>
+                <article class="course-card">
+                    <div class="course-image"><img src="assets/database-systems.png" alt="Database systems illustration"></div>
+                    <div class="course-body">
+                        <span class="course-category purple-text">DATA</span>
+                        <h3>Database Systems</h3>
+                        <p>Understand and manage databases.</p>
+                        <a>Explore course</a>
+                        <!-- <a href="courses.html">Explore course <span>→</span></a> -->
                     </div>
-                </div>
+                </article>
 
+                <article class="course-card">
+                    <div class="course-image"><img src="assets/uiux-design.png" alt="UI and UX design illustration"></div>
+                    <div class="course-body">
+                        <span class="course-category orange-text">DESIGN</span>
+                        <h3>UI/UX Design</h3>
+                        <p>Create amazing user experiences.</p>
+                        <a>Explore course</a>
+                    </div>
+                </article>
             </div>
 
-        </div>
-
-    </section>
-
-
-    <!-- FEATURES SECTION -->
-    <section class="section" id="features">
-
-        <div class="section-heading">
-            <span>WHY LEARNHUB?</span>
-            <h2>A better way to learn</h2>
-            <p>Everything you need to manage your learning journey.</p>
-        </div>
-
-        <div class="features">
-
-            <div class="feature-card">
-                <div class="feature-icon">📚</div>
-                <h3>Explore Courses</h3>
-                <p>
-                    Discover different courses and find learning
-                    opportunities that match your interests.
-                </p>
+            <div class="center-action">
+                <a href="login.html" class="btn btn-outline">View All Courses <span>→</span></a>
             </div>
+        </section>
 
-            <div class="feature-card">
-                <div class="feature-icon">📈</div>
-                <h3>Track Progress</h3>
-                <p>
-                    Monitor completed lessons and see how far
-                    you have progressed in your courses.
-                </p>
+        <!-- LEARNING BENEFITS -->
+        <section class="learning-banner">
+            <div class="learning-copy">
+                <span class="section-kicker">LEARN WITHOUT LIMITS</span>
+                <h2>Learning that fits<br><span>your life.</span></h2>
+                <p>Access your courses and continue learning whenever it works for you.</p>
+                <ul>
+                    <li>✓ Flexible learning</li>
+                    <li>✓ Track your progress</li>
+                    <li>✓ Learn at your own pace</li>
+                </ul>
+                <a href="register.html" class="btn btn-primary">Get Started <span>→</span></a>
             </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">🎯</div>
-                <h3>Learn at Your Pace</h3>
-                <p>
-                    Organize your courses and continue learning
-                    at a pace that works for you.
-                </p>
+            <div class="learning-art">
+                <img src="assets/learning-anywhere.png" alt="Student learning online from a laptop">
             </div>
+        </section>
 
-        </div>
-
-    </section>
-
-
-
-    <!-- POPULAR COURSES WITH IMAGES -->
-    <section class="course-showcase" id="popular-courses">
-        <div class="section-heading">
-            <span>START EXPLORING</span>
-            <h2>Discover popular learning paths</h2>
-            <p>Build practical skills with topics that help you grow.</p>
-        </div>
-
-        <div class="course-showcase-grid">
-            <article class="showcase-card">
-                <img
-                    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85"
-                    alt="Laptop displaying a web development workspace"
-                    loading="lazy">
-                <div class="showcase-card-content">
-                    <span class="showcase-tag">DEVELOPMENT</span>
-                    <h3>Web Development</h3>
-                    <p>Learn the foundations of HTML, CSS and JavaScript to create modern websites.</p>
-                    <a class="showcase-link" href="courses.html">Explore course →</a>
-                </div>
-            </article>
-
-            <article class="showcase-card">
-                <img
-                    src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85"
-                    alt="Programming code displayed on a computer screen"
-                    loading="lazy">
-                <div class="showcase-card-content">
-                    <span class="showcase-tag">PROGRAMMING</span>
-                    <h3>Python Programming</h3>
-                    <p>Practice programming concepts and develop problem-solving skills with Python.</p>
-                    <a class="showcase-link" href="courses.html">Explore course →</a>
-                </div>
-            </article>
-
-            <article class="showcase-card">
-                <img
-                    src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=900&q=85"
-                    alt="Database server and data storage concept"
-                    loading="lazy">
-                <div class="showcase-card-content">
-                    <span class="showcase-tag">DATA</span>
-                    <h3>Database Systems</h3>
-                    <p>Understand how data is stored, organized and managed using database systems.</p>
-                    <a class="showcase-link" href="courses.html">Explore course →</a>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- CALL TO ACTION -->
-    <section class="cta">
-
-        <h2>Ready to start learning?</h2>
-
-        <p>
-            Create your free LearnHub account and take the
-            first step towards learning something new.
-        </p>
-
-        <a href="register.html" class="btn btn-primary">
-            Create Your Account →
-        </a>
-
-    </section>
-
+        <!-- CTA -->
+        <section class="cta">
+            <div class="cta-trophy">
+                <img src="assets/learning-trophy.png" alt="Learning achievement trophy illustration">
+            </div>
+            <div class="cta-copy">
+                <span class="cta-kicker">START TODAY</span>
+                <h2>Ready to start learning?</h2>
+                <p>Create your LearnHub account and take the first step towards learning something new.</p>
+                <a href="register.html" class="btn cta-button">Create Your Account <span>→</span></a>
+            </div>
+        </section>
+    </main>
 
     <!-- FOOTER -->
-    <footer>
-
-        <a href="home.html" class="logo">LearnHub<span>.</span></a>
-
+    <footer class="footer">
+        <a href="home.html" class="logo">◆ LearnHub<span class="logo-dot">.</span></a>
         <p>© 2026 LearnHub. All rights reserved.</p>
-
-        <p>Learn. Grow. Succeed.</p>
-
+        <strong>Learn. Grow. Succeed.</strong>
     </footer>
 
 </body>
